@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0070E0">
+<title>Sorteo · nezastudios</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{height:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#1a8cff 0%,#0070E0 45%,#004aa8 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));overflow:hidden;user-select:none;-webkit-user-select:none}
+.bg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:62vw;font-weight:900;font-style:italic;color:rgba(255,255,255,.05);pointer-events:none}
+img.logo{width:min(78vw,340px);margin-top:6px;position:relative}
+.tag{margin-top:6px;font-size:13px;font-weight:800;letter-spacing:.22em;opacity:.85;position:relative}
+.tag b{color:#ff6a5f}
+.card{position:relative;margin-top:22px;width:100%;max-width:460px;flex:1;max-height:430px;background:#fff;border-radius:28px;box-shadow:0 22px 50px rgba(0,20,70,.45),0 8px 0 rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0a0a0a;overflow:hidden}
+.card small{font-size:13px;font-weight:800;letter-spacing:.2em;color:#0070E0;position:absolute;top:22px}
+.card small i{color:#e5352b;font-style:normal}
+#n{font-size:clamp(110px,40vw,190px);font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:#0a0a0a}
+#n.rod{color:#9bb4d6}
+#n.fin{color:#0070E0;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+#rango{position:absolute;bottom:20px;font-size:13px;font-weight:700;color:#8a94a6;letter-spacing:.08em}
+button#go{margin-top:20px;width:100%;max-width:460px;border:0;border-radius:22px;background:#e5352b;color:#fff;font:inherit;font-size:26px;font-weight:900;letter-spacing:.04em;padding:22px;box-shadow:0 8px 0 #9c1f18,0 16px 30px rgba(0,0,0,.3);position:relative;top:0;transition:transform .08s,box-shadow .08s}
+button#go:active{transform:translateY(6px);box-shadow:0 2px 0 #9c1f18,0 6px 14px rgba(0,0,0,.3)}
+button#go:disabled{background:#b9423b;box-shadow:0 2px 0 #7d1913;transform:translateY(6px)}
+#hist{margin-top:16px;min-height:38px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:460px;font-weight:800;position:relative}
+#hist span{background:rgba(255,255,255,.18);border-radius:12px;padding:6px 12px;font-size:16px}
+#hist span:first-child{background:#fff;color:#0070E0}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style></head><body>
+<div class="bg">500</div>
+<img class="logo" src="../logo-neza.png" alt="nezastudios">
+<div class="tag">SORTEO <b>DEL PREMIO</b></div>
+<div class="card"><small>DEL <i>1</i> AL <i>500</i></small><div id="n" class="rod">?</div><div id="rango">PULSA Y QUE GANE EL MEJOR</div></div>
+<button id="go">¡SORTEAR!</button>
+<div id="hist"></div>
+<canvas id="cv"></canvas>
+<script>
+const n=document.getElementById('n'),go=document.getElementById('go'),hist=document.getElementById('hist'),rg=document.getElementById('rango');
+let usados=[],ult=[],busy=false;
+const R=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296};
+function sacar(){
+  if(usados.length>=500)usados=[];
+  let x;do{x=1+Math.floor(R()*500)}while(usados.includes(x));
+  usados.push(x);return x;
+}
+go.onclick=()=>{
+  if(busy)return;busy=true;go.disabled=true;n.className='rod';
+  try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+  const fin=sacar();let t=0,paso=50;
+  const dur=2600;const ini=performance.now();
+  (function tick(){
+    const e=performance.now()-ini;
+    if(e>=dur){n.textContent=fin;n.className='fin';acabar(fin);return}
+    n.textContent=1+Math.floor(Math.random()*500);
+    paso=45+Math.pow(e/dur,2.2)*340;
+    try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+    setTimeout(tick,paso);
+  })();
+};
+function acabar(x){
+  ult.unshift(x);ult=ult.slice(0,8);
+  hist.innerHTML=ult.map(v=>'<span>'+v+'</span>').join('');
+  rg.textContent='🏆 NÚMERO GANADOR';
+  try{navigator.vibrate&&navigator.vibrate([80,40,160])}catch(e){}
+  confeti();
+  go.textContent='SORTEAR OTRO';go.disabled=false;busy=false;
+}
+function confeti(){
+  const c=document.getElementById('cv'),g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const col=['#fff','#e5352b','#ffd23f','#5cc8ff'];
+  const P=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,s:5+Math.random()*7,c:col[Math.random()*4|0],r:Math.random()*6}));
+  let f=0;(function d(){g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.5;p.r+=.2;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);g.restore()});if(++f<110)requestAnimationFrame(d);else g.clearRect(0,0,c.width,c.height)})();
+}
+try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}
+</script></body></html>
