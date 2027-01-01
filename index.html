@@ -5,64 +5,80 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a1a3f">
-<title>Reto 2027</title>
+<meta name="theme-color" content="#0070E0">
+<title>Reto 2027 · nezastudios</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:#0a1a3f;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
-body{background:radial-gradient(120% 80% at 50% 0%,#17327a 0%,#0a1a3f 60%,#060f28 100%)}
-#app{height:100%;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#f5c542;font-weight:700;letter-spacing:.06em;min-height:28px}
-.screen{flex:1;display:none;flex-direction:column;justify-content:center;text-align:center;animation:in .35s ease}
-.screen.on{display:flex}
-@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.big{font-size:76px;font-weight:900;line-height:1;margin:0;background:linear-gradient(180deg,#ffe58a,#f5c542 60%,#c48a12);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.02em}
-.sub{font-size:22px;margin:14px 0 0;color:#dbe6ff;line-height:1.35}
-.emoji{font-size:84px;margin:10px 0}
-.btn{display:block;width:100%;border:0;border-radius:20px;padding:22px 16px;font-size:26px;font-weight:800;color:#0a1a3f;background:linear-gradient(180deg,#ffe58a,#f5c542);box-shadow:0 6px 0 #b98a12,0 14px 30px rgba(0,0,0,.35);margin-top:26px}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b98a12}
-.dots{display:flex;gap:10px;justify-content:center;margin-bottom:22px}
-.dot{width:14px;height:14px;border-radius:50%;background:#2a4290;transition:.3s}
-.dot.now{background:#f5c542;transform:scale(1.3)}
-.dot.ok{background:#3ddc84}
-.dot.ko{background:#ff5d5d}
-.q{font-size:32px;font-weight:800;line-height:1.2;margin:0 0 26px}
-.opt{display:block;width:100%;text-align:center;border:2px solid #3456b8;background:rgba(255,255,255,.07);color:#fff;border-radius:20px;padding:22px 14px;font-size:28px;font-weight:700;margin-top:14px;transition:.2s}
-.opt:active{background:rgba(245,197,66,.25)}
-.opt.ok{background:#1faa5c;border-color:#3ddc84}
-.opt.ko{background:#c23b3b;border-color:#ff5d5d}
-.opt.dim{opacity:.35}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0b0b0f}
+body{background:#0070E0;background:radial-gradient(130% 90% at 50% 0%,#1c8bff 0%,#0070E0 45%,#003f91 100%)}
+body:before{content:"2027";position:fixed;left:50%;bottom:-4vh;transform:translateX(-50%);font-size:46vh;font-weight:900;font-style:italic;color:rgba(255,255,255,.06);letter-spacing:-.04em;line-height:1;pointer-events:none}
+#app{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;max-width:480px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+.head{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.logo{width:210px;max-width:62%;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.bar{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:30px}
+.tag{font-weight:800;font-size:13px;letter-spacing:.14em;color:#fff;opacity:.95}
+.chup{font-weight:800;font-size:15px;color:#fff;background:rgba(0,0,0,.22);padding:5px 12px;border-radius:99px}
+.steps{display:flex;gap:8px;flex:1;margin:0 14px}
+.st{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.3);transition:.35s}
+.st.now{background:#fff}.st.ok{background:#35e083}.st.ko{background:#ff4b3e}
+.stage{position:relative;flex:1;width:100%;margin:18px 0 6px}
+.card{position:absolute;left:0;right:0;top:0;bottom:46px;background:#fff;border-radius:30px;padding:26px 22px;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(0,30,80,.35);transform-origin:50% 100%;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .45s,filter .45s;will-change:transform}
+.card.p0{transform:none;z-index:5}
+.card.p1{transform:translateY(18px) scale(.93);z-index:4;filter:brightness(.93)}
+.card.p2{transform:translateY(36px) scale(.86);z-index:3;filter:brightness(.85)}
+.card.p1>*,.card.p2>*{visibility:hidden}
+.card.gone{transform:translate(-130%,-10px) rotate(-9deg);opacity:0;z-index:6;pointer-events:none}
+.card.in{animation:pop .5s cubic-bezier(.2,1.2,.3,1)}
+@keyframes pop{from{transform:translateY(30px) scale(.94);opacity:.4}to{transform:none;opacity:1}}
+.num{font-size:13px;font-weight:800;letter-spacing:.14em;color:#0070E0}
+.num b{color:#e5352b}
+.q{font-size:clamp(24px,7vw,31px);font-weight:900;line-height:1.15;margin:14px 0 20px;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.opt{width:100%;border:2.5px solid #0b0b0f;background:#fff;color:#0b0b0f;font-family:inherit;font-size:clamp(21px,6vw,26px);font-weight:800;padding:18px 12px;border-radius:18px;text-align:center;transition:.15s;box-shadow:0 4px 0 #0b0b0f}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #0b0b0f;background:#eaf3ff}
 .lock .opt{pointer-events:none}
-.count{font-size:15px;color:#9fb4ee;margin-top:22px}
-#conf{position:fixed;inset:0;pointer-events:none}
+.opt.pick{background:#0070E0;border-color:#0070E0;color:#fff;box-shadow:none;transform:translateY(3px)}
+.veredicto{position:absolute;inset:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:20px;opacity:0;pointer-events:none}
+.veredicto.ok{background:linear-gradient(160deg,#27d37a,#0f9f55)}
+.veredicto.ko{background:linear-gradient(160deg,#ff5a4d,#c9241a)}
+.veredicto.show{opacity:1;animation:vpop .45s cubic-bezier(.2,1.3,.3,1)}
+@keyframes vpop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.ic{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.ic svg{width:78px;height:78px;stroke:#fff;stroke-width:12;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vt{font-size:clamp(38px,11vw,50px);font-weight:900;letter-spacing:-.01em;line-height:1}
+.vs{font-size:20px;font-weight:700;opacity:.95;margin-top:4px}
+.center{align-items:center;justify-content:center;text-align:center}
+.h1{font-size:clamp(54px,17vw,76px);font-weight:900;font-style:italic;line-height:.95;letter-spacing:-.03em;margin:8px 0 0}
+.h1 span{color:#0070E0}
+.sub{font-size:20px;font-weight:600;line-height:1.35;margin:14px 0 0;color:#333}
+.sub b{color:#e5352b}
+.btn{width:100%;border:0;border-radius:20px;padding:21px 14px;font-family:inherit;font-size:24px;font-weight:900;color:#fff;background:#0070E0;box-shadow:0 5px 0 #003f91;margin-top:auto;letter-spacing:.01em}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #003f91}
+.fila{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;text-align:left;padding:10px 12px;border-radius:14px;margin-top:9px;width:100%}
+.fila.ok{background:#e3f9ed;color:#0b7a40}.fila.ko{background:#ffe6e3;color:#b3231a}
+.fila i{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:900}
+.fila.ok i{background:#16a860}.fila.ko i{background:#e5352b}
+.fila span{flex:1;line-height:1.15}
+.emo{font-size:64px;line-height:1}
+.fin-t{font-size:clamp(44px,14vw,62px);font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1;margin:6px 0 2px}
+.fin-t.win{color:#0070E0}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:50}
+.hide{display:none!important}
 </style>
 </head>
 <body>
 <canvas id="conf"></canvas>
 <div id="app">
-  <div class="top"><span>🎉 RETO 2027</span><span id="chup">🥃 0</span></div>
-
-  <div class="screen on" id="s-inicio">
-    <div class="emoji">🥃</div>
-    <h1 class="big">RETO<br>2027</h1>
-    <p class="sub">3 preguntas fáciles.<br><b style="color:#f5c542">Aciertas las 3 = chupito</b></p>
-    <button class="btn" id="go">¡A JUGAR!</button>
+  <div class="head">
+    <img class="logo" src="logo-neza.png" alt="nezastudios">
+    <div class="bar">
+      <span class="tag" id="tag">RETO 2027</span>
+      <div class="steps hide" id="steps"><div class="st"></div><div class="st"></div><div class="st"></div></div>
+      <span class="chup">🥃 <span id="chup">0</span></span>
+    </div>
   </div>
-
-  <div class="screen" id="s-juego">
-    <div class="dots" id="dots"></div>
-    <p class="q" id="q"></p>
-    <div id="opts"></div>
-  </div>
-
-  <div class="screen" id="s-fin">
-    <div class="emoji" id="fin-e"></div>
-    <h1 class="big" id="fin-t" style="font-size:56px"></h1>
-    <p class="sub" id="fin-s"></p>
-    <button class="btn" id="otra">SIGUIENTE JUGADOR</button>
-  </div>
+  <div class="stage" id="stage"></div>
 </div>
-
 <script>
 const P=[
 ["¿Capital de España?","Madrid","Barcelona","Sevilla"],
@@ -98,47 +114,74 @@ const P=[
 ];
 const $=id=>document.getElementById(id);
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let mazo=[],ronda=[],n=0,aciertos=0,chupitos=0,res=[];
+const OK='<svg viewBox="0 0 100 100"><path d="M22 52 L43 73 L80 28"/></svg>';
+const KO='<svg viewBox="0 0 100 100"><path d="M26 26 L74 74 M74 26 L26 74"/></svg>';
+let mazo=[],ronda=[],n=0,aciertos=0,chupitos=0,res=[],cards=[],ocupado=false;
 function robar(){if(mazo.length<3)mazo=sh(P.map((_,i)=>i));return mazo.splice(0,3).map(i=>P[i])}
-function pantalla(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')}
-function dots(){$('dots').innerHTML=[0,1,2].map(i=>'<div class="dot '+(res[i]===true?'ok':res[i]===false?'ko':i===n?'now':'')+'"></div>').join('')}
-function empezar(){ronda=robar();n=0;aciertos=0;res=[];pantalla('s-juego');pregunta()}
-function pregunta(){
-  const [q,ok,...mal]=ronda[n];
-  $('q').textContent=q;dots();
-  const o=sh([ok,...mal]);
-  $('opts').className='';
-  $('opts').innerHTML='';
-  o.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>responder(b,t===ok,ok);$('opts').appendChild(b)});
+function pasos(){[...$('steps').children].forEach((e,i)=>{e.className='st '+(res[i]===true?'ok':res[i]===false?'ko':i===n?'now':'')})}
+function inicio(){
+  $('steps').classList.add('hide');$('tag').classList.remove('hide');$('tag').textContent='RETO 2027';
+  const st=$('stage');st.innerHTML='';
+  const c=document.createElement('div');c.className='card p0 center in';
+  c.innerHTML='<div class="emo">🥃</div><h1 class="h1">RETO<br><span>2027</span></h1><p class="sub">3 tarjetas.<br>Aciertas las 3 = <b>chupito</b></p><button class="btn" id="go">¡A JUGAR!</button>';
+  st.appendChild(c);
+  ['p1','p2'].forEach(p=>{const d=document.createElement('div');d.className='card '+p;st.appendChild(d)});
+  $('go').onclick=empezar;
 }
-function responder(b,bien,ok){
-  $('opts').className='lock';
-  [...$('opts').children].forEach(x=>{if(x.textContent===ok)x.classList.add('ok');else if(x!==b)x.classList.add('dim')});
-  if(!bien)b.classList.add('ko');
-  res[n]=bien;if(bien)aciertos++;dots();
-  if(navigator.vibrate)navigator.vibrate(bien?30:[60,40,60]);
-  setTimeout(()=>{n++;if(n<3)pregunta();else fin()},1300);
+function empezar(){
+  ronda=robar();n=0;aciertos=0;res=[];ocupado=false;
+  $('tag').classList.add('hide');$('steps').classList.remove('hide');pasos();
+  const st=$('stage');st.innerHTML='';cards=[];
+  ronda.forEach(([q,ok,...mal],i)=>{
+    const c=document.createElement('div');c.className='card p'+i+(i===0?' in':'');
+    const o=sh([ok,...mal]);
+    c.innerHTML='<div class="num">TARJETA <b>'+(i+1)+'</b> DE 3</div><div class="q"></div><div class="opts"></div><div class="veredicto"></div>';
+    c.querySelector('.q').textContent=q;
+    const box=c.querySelector('.opts');
+    o.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>responder(c,b,t===ok,ok);box.appendChild(b)});
+    st.appendChild(c);cards.push(c);
+  });
+}
+function responder(c,b,bien,ok){
+  if(ocupado)return;ocupado=true;
+  c.querySelector('.opts').classList.add('lock');b.classList.add('pick');
+  res[n]=bien;if(bien)aciertos++;pasos();
+  if(navigator.vibrate)navigator.vibrate(bien?40:[70,40,70]);
+  const v=c.querySelector('.veredicto');
+  v.className='veredicto '+(bien?'ok':'ko');
+  v.innerHTML='<div class="ic">'+(bien?OK:KO)+'</div><div class="vt">'+(bien?'¡ACIERTO!':'FALLO')+'</div>'+(bien?'':'<div class="vs">Era: '+ok.replace(/</g,'&lt;')+'</div>');
+  setTimeout(()=>v.classList.add('show'),180);
+  setTimeout(()=>siguiente(c),1750);
+}
+function siguiente(c){
+  c.className='card gone';n++;
+  if(n<3){
+    cards.forEach((x,i)=>{if(i>=n){x.className='card p'+(i-n)+(i===n?' in':'')}});
+    ocupado=false;pasos();
+  }else{setTimeout(fin,300)}
 }
 function fin(){
-  pantalla('s-fin');
-  if(aciertos===3){chupitos++;$('chup').textContent='🥃 '+chupitos;
-    $('fin-e').textContent='🥳';$('fin-t').textContent='¡CHUPITO!';
-    $('fin-s').innerHTML='3 de 3. <b style="color:#f5c542">Te lo has ganado</b> 🥃';confeti()}
-  else{
-    $('fin-e').textContent=aciertos===2?'😬':'😅';$('fin-t').textContent=aciertos+' DE 3';
-    $('fin-s').innerHTML=aciertos===2?'¡Casi!<br>Para el chupito hacen falta las 3.':'Esta vez no.<br>¡Gracias por jugar!'}
+  const st=$('stage');
+  const c=document.createElement('div');c.className='card p0 center in';
+  const gana=aciertos===3;
+  let filas='';ronda.forEach(([q,ok],i)=>{filas+='<div class="fila '+(res[i]?'ok':'ko')+'"><i>'+(res[i]?'✓':'✕')+'</i><span></span></div>'});
+  c.innerHTML='<div class="emo">'+(gana?'🥳':aciertos===2?'😬':'😅')+'</div><div class="fin-t '+(gana?'win':'')+'">'+(gana?'¡CHUPITO!':aciertos+' DE 3')+'</div><p class="sub" style="margin:4px 0 10px">'+(gana?'3 de 3. <b style="color:#0070E0">Te lo has ganado</b> 🥃':aciertos===2?'¡Casi! Hacen falta las 3.':'Esta vez no. ¡Gracias por jugar!')+'</p><div style="width:100%">'+filas+'</div><button class="btn" id="otra" style="margin-top:18px">SIGUIENTE JUGADOR</button>';
+  [...c.querySelectorAll('.fila span')].forEach((s,i)=>s.textContent=ronda[i][0]);
+  st.appendChild(c);
+  ['p1','p2'].forEach(p=>{const d=document.createElement('div');d.className='card '+p;st.appendChild(d)});
+  $('otra').onclick=empezar;
+  if(gana){chupitos++;$('chup').textContent=chupitos;confeti()}
 }
-$('go').onclick=empezar;$('otra').onclick=empezar;
 /* confeti */
 const cv=$('conf'),cx=cv.getContext('2d');let ps=[],raf;
 function confeti(){cv.width=innerWidth;cv.height=innerHeight;
-  const col=['#f5c542','#ffe58a','#ffffff','#5b8cff','#3ddc84'];
-  ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,w:6+Math.random()*7,h:10+Math.random()*8,vy:3+Math.random()*4,vx:-1.5+Math.random()*3,r:Math.random()*6,vr:-.2+Math.random()*.4,c:col[Math.random()*col.length|0]}));
+  const col=['#ffffff','#0070E0','#e5352b','#ffe066','#35e083'];
+  ps=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,w:6+Math.random()*7,h:10+Math.random()*8,vy:3+Math.random()*4,vx:-1.5+Math.random()*3,r:Math.random()*6,vr:-.2+Math.random()*.4,c:col[Math.random()*col.length|0]}));
   cancelAnimationFrame(raf);(function f(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});ps=ps.filter(p=>p.y<cv.height+30);if(ps.length)raf=requestAnimationFrame(f);else cx.clearRect(0,0,cv.width,cv.height)})()}
-/* pantalla encendida */
 async function wl(){try{await navigator.wakeLock.request('screen')}catch(e){}}
 wl();document.addEventListener('visibilitychange',()=>{if(!document.hidden)wl()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
+inicio();
 </script>
 </body>
 </html>
