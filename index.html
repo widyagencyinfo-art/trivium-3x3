@@ -33,8 +33,8 @@ body:before{content:"2027";position:fixed;left:50%;bottom:-4vh;transform:transla
 .num{font-size:13px;font-weight:800;letter-spacing:.14em;color:#0070E0}
 .num b{color:#e5352b}
 .q{font-size:clamp(24px,7vw,31px);font-weight:900;line-height:1.15;margin:14px 0 20px;letter-spacing:-.01em}
-.opts{display:flex;flex-direction:column;gap:12px;margin-top:auto}
-.opt{width:100%;border:2.5px solid #0b0b0f;background:#fff;color:#0b0b0f;font-family:inherit;font-size:clamp(21px,6vw,26px);font-weight:800;padding:18px 12px;border-radius:18px;text-align:center;transition:.15s;box-shadow:0 4px 0 #0b0b0f}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.opt{width:100%;border:2.5px solid #0b0b0f;background:#fff;color:#0b0b0f;font-family:inherit;font-size:clamp(19px,5.4vw,24px);font-weight:800;padding:14px 12px;line-height:1.15;border-radius:18px;text-align:center;transition:.15s;box-shadow:0 4px 0 #0b0b0f}
 .opt:active{transform:translateY(3px);box-shadow:0 1px 0 #0b0b0f;background:#eaf3ff}
 .lock .opt{pointer-events:none}
 .opt.pick{background:#0070E0;border-color:#0070E0;color:#fff;box-shadow:none;transform:translateY(3px)}
@@ -81,36 +81,49 @@ body:before{content:"2027";position:fixed;left:50%;bottom:-4vh;transform:transla
 </div>
 <script>
 const P=[
-["¿Capital de España?","Madrid","Barcelona","Sevilla"],
-["¿Cuántos días tiene una semana?","7","5","10"],
-["¿De qué color es el cielo despejado?","Azul","Verde","Rojo"],
-["¿Cuántas uvas se toman en Nochevieja?","12","10","7"],
-["¿Qué animal hace «miau»?","El gato","El perro","La vaca"],
-["¿Cuántos meses tiene un año?","12","10","14"],
-["¿En qué planeta vivimos?","Tierra","Marte","Júpiter"],
-["¿Capital de Francia?","París","Roma","Londres"],
-["¿Cuántas patas tiene una araña?","8","6","4"],
-["¿Qué se celebra el 25 de diciembre?","Navidad","Halloween","Semana Santa"],
-["¿Qué río pasa por Sevilla?","Guadalquivir","Ebro","Tajo"],
-["¿Cuántos jugadores de un equipo hay en el campo en fútbol?","11","9","15"],
-["¿Qué idioma se habla en Brasil?","Portugués","Español","Inglés"],
-["¿Cuál es el océano más grande?","Pacífico","Atlántico","Índico"],
-["¿Cuántos colores tiene el arcoíris?","7","5","9"],
-["¿Quién pintó el Guernica?","Picasso","Dalí","Velázquez"],
-["¿Con qué se hace el vino?","Uvas","Naranjas","Manzanas"],
-["¿Cuál es el animal más grande del mundo?","La ballena azul","El elefante","La jirafa"],
-["¿En qué país está la Torre Eiffel?","Francia","Italia","Alemania"],
-["¿Cuántas horas tiene un día?","24","12","48"],
-["¿De qué país es la pizza?","Italia","México","Japón"],
-["¿Qué año empieza hoy?","2027","2026","2028"],
-["¿Qué se apaga soplando en una tarta de cumpleaños?","Las velas","Las luces","El horno"],
-["¿Cuántos lados tiene un triángulo?","3","4","5"],
-["¿Qué animal es el rey de la selva?","El león","El tigre","El oso"],
-["¿Qué color del semáforo significa parar?","Rojo","Verde","Azul"],
-["¿Cuántos dedos tiene una mano?","5","4","6"],
-["¿Qué planeta es famoso por sus anillos?","Saturno","Marte","Venus"],
-["¿Qué monumento famoso hay en Sevilla?","La Giralda","La Sagrada Familia","La Alhambra"],
-["¿Capital de Italia?","Roma","Milán","Venecia"]
+["¿Cuál es la capital de Australia?","Canberra","Sídney","Melbourne","Perth"],
+["¿Qué símbolo químico tiene el oro?","Au","Ag","Or","Go"],
+["¿En qué año llegó el ser humano a la Luna?","1969","1965","1972","1961"],
+["¿Cuántos huesos tiene un adulto?","206","156","256","306"],
+["¿Quién escribió «Cien años de soledad»?","Gabriel García Márquez","Mario Vargas Llosa","Julio Cortázar","Pablo Neruda"],
+["¿Qué río pasa por Zaragoza?","Ebro","Tajo","Duero","Segura"],
+["¿Cuál es el país más grande del mundo?","Rusia","Canadá","China","EE. UU."],
+["¿Quién ganó el Mundial de fútbol de 2010?","España","Países Bajos","Alemania","Uruguay"],
+["¿Quién ganó el Mundial de Qatar 2022?","Argentina","Francia","Croacia","Marruecos"],
+["¿Qué símbolo químico tiene el sodio?","Na","So","S","Sd"],
+["¿Qué planeta está más cerca del Sol?","Mercurio","Venus","Marte","Tierra"],
+["¿Quién pintó «Las Meninas»?","Velázquez","Goya","El Greco","Murillo"],
+["¿Cuál es el hueso más largo del cuerpo?","Fémur","Tibia","Húmero","Peroné"],
+["¿En qué año cayó el Muro de Berlín?","1989","1991","1985","1979"],
+["¿Cuál es el océano más pequeño?","Ártico","Índico","Atlántico","Pacífico"],
+["¿Cuál es la montaña más alta del mundo?","Everest","K2","Mont Blanc","Kilimanjaro"],
+["¿Cuántos corazones tiene un pulpo?","3","2","1","4"],
+["¿Quién fue el primer presidente del Gobierno tras Franco?","Adolfo Suárez","Felipe González","Calvo-Sotelo","José María Aznar"],
+["¿Cuál es la capital de Canadá?","Ottawa","Toronto","Montreal","Vancouver"],
+["¿Cuál es la capital de Turquía?","Ankara","Estambul","Izmir","Antalya"],
+["¿Qué gas es el más abundante en la atmósfera?","Nitrógeno","Oxígeno","CO₂","Argón"],
+["¿Quién escribió «La casa de Bernarda Alba»?","Federico García Lorca","Antonio Machado","Miguel Hernández","Rafael Alberti"],
+["¿Cuántos anillos tiene la bandera olímpica?","5","6","4","7"],
+["¿Cuál es el animal terrestre más rápido?","Guepardo","León","Caballo","Leopardo"],
+["¿En qué año empezó la Guerra Civil española?","1936","1931","1939","1934"],
+["¿Cuál es el país con más habitantes del mundo?","India","China","EE. UU.","Indonesia"],
+["¿Quién formuló la teoría de la relatividad?","Einstein","Newton","Galileo","Hawking"],
+["¿Qué metal es líquido a temperatura ambiente?","Mercurio","Plomo","Estaño","Cobre"],
+["¿Cuántos Grand Slams ganó Rafa Nadal?","22","20","24","18"],
+["¿Quién ganó la Eurocopa de 2024?","España","Inglaterra","Francia","Alemania"],
+["¿Qué vitamina nos da el sol?","D","C","A","B12"],
+["¿Cuál es el desierto cálido más grande del mundo?","Sáhara","Gobi","Arábigo","Kalahari"],
+["¿Cuál es la capital de Suiza?","Berna","Zúrich","Ginebra","Basilea"],
+["¿Quién compuso «Las cuatro estaciones»?","Vivaldi","Mozart","Bach","Beethoven"],
+["¿Cuál es el país más pequeño del mundo?","Ciudad del Vaticano","Mónaco","San Marino","Liechtenstein"],
+["¿Qué río atraviesa Londres?","Támesis","Sena","Danubio","Rin"],
+["¿Cuántos años duró la Guerra de los Cien Años?","116","100","99","150"],
+["¿Quién pintó «La noche estrellada»?","Van Gogh","Monet","Munch","Cézanne"],
+["¿Cuál es el número más alto de una ruleta europea?","36","37","38","40"],
+["¿Cuántas cartas tiene una baraja española?","40","52","48","50"],
+["¿En qué ciudad se celebra la Tomatina?","Buñol","Pamplona","Valencia","Sevilla"],
+["¿En qué año llegaron los euros en efectivo a España?","2002","1999","2001","2004"],
+["¿Cuántos planetas tiene el Sistema Solar?","8","9","7","10"]
 ];
 const $=id=>document.getElementById(id);
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
